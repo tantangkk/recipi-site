@@ -3,27 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>reciπ</title>
+<title>reciπ, les fiches techniques de pâtisserie à la voix</title>
+<meta name="description" content="reciπ, l'appli iPhone des pâtissiers : fiches techniques, quantités recalculées pour le nombre de parts, et Roger, un assistant qui répond à voix haute. Tout reste sur l'iPhone.">
+<meta property="og:title" content="reciπ, les fiches techniques de pâtisserie à la voix">
+<meta property="og:description" content="L'appli iPhone des pâtissiers : fiches techniques, quantités pour le bon nombre de parts, et Roger, un assistant qui répond à voix haute.">
+<meta property="og:image" content="https://recipi.fr/roger.png">
+<meta property="og:url" content="https://recipi.fr/">
+<meta name="theme-color" content="#FADEE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2A1219" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  :root { color-scheme: light dark; --encre: #141414; --doux: #5f5f5c; --fond: #ffffff; --accent: #c2401f; }
-  @media (prefers-color-scheme: dark) {
-    :root { --encre: #f2f2f0; --doux: #b4b4ae; --fond: #000000; --accent: #ff7a57; }
+  :root {
+    color-scheme: light dark;
+    --encre: #000000; --doux: #5E5E5B; --fond: #FFFFFF; --surface: #F4F4F2; --trait: rgba(0, 0, 0, 0.10);
+    --framboise: #B0103F; --rose-pale: #FADEE7; --bulle-roger: #FFFFFF;
   }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --encre: #F2F2F0; --doux: #B4B4AE; --fond: #000000; --surface: #1C1C1A; --trait: rgba(255, 255, 255, 0.14);
+      --framboise: #FF8FA8; --rose-pale: #2A1219; --bulle-roger: #1C1C1A;
+    }
+  }
+  * { box-sizing: border-box; }
   body { margin: 0; background: var(--fond); color: var(--encre);
-         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 40rem; margin: 0 auto; padding: 24px 20px 48px; }
-  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 4px; }
-  p { margin: 0 0 0.7em; }
-  .date { color: var(--doux); margin-bottom: 1.5em; }
-  a { color: var(--accent); }
+         font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+         -webkit-text-size-adjust: 100%; }
+  a { color: var(--framboise); text-underline-offset: 0.15em; }
+  a:focus-visible { outline: 3px solid var(--framboise); outline-offset: 3px; border-radius: 4px; }
+  .page { max-width: 68rem; margin: 0 auto; padding: 0 22px; }
+
+  /* En-tête : Roger, le nom, ce que fait l'appli, et un échange avec Roger. */
+  .entete { background: var(--rose-pale); padding: 56px 0 64px; }
+  .entete .page { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 900px) { .entete .page { grid-template-columns: 1fr 1.05fr; gap: 56px; } }
+  .icone { width: 104px; height: 104px; border-radius: 23px; display: block; }
+  h1 { font-size: clamp(4rem, 13vw, 7.5rem); line-height: 0.9; letter-spacing: -0.045em;
+       font-weight: 800; margin: 28px 0 22px; }
+  .chapo { font-size: 1.3rem; line-height: 1.45; margin: 0 0 18px; max-width: 30em; }
+  .statut { color: var(--doux); margin: 0; font-size: 1rem; }
+
+  .echange { margin: 0; background: var(--fond); border-radius: 26px; padding: 26px 22px 22px;
+             box-shadow: 0 1px 0 var(--trait), 0 18px 40px -24px rgba(176, 16, 63, 0.45); }
+  .echange ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .echange li { max-width: 88%; padding: 10px 14px; border-radius: 18px; font-size: 1rem; line-height: 1.45; }
+  .echange .qui { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 2px; }
+  .vous { justify-self: end; background: var(--surface); border-bottom-right-radius: 6px; }
+  .roger { justify-self: start; background: var(--bulle-roger); border: 1.5px solid var(--framboise);
+           border-bottom-left-radius: 6px; }
+  .roger .qui { color: var(--framboise); }
+  .legende { color: var(--doux); font-size: 0.95rem; margin: 18px 4px 0; }
+
+  /* Le reste de la page */
+  main section { padding: 64px 0 8px; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 750; margin: 0 0 18px; }
+  .texte { max-width: 38em; }
+  .texte p { margin: 0 0 14px; }
+  .phrases { list-style: none; padding: 0; margin: 22px 0 18px; display: grid; gap: 10px; }
+  @media (min-width: 760px) { .phrases { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+  .phrases li { padding: 12px 0 12px 18px; border-left: 3px solid var(--framboise); font-size: 1.05rem; }
+  dl { margin: 26px 0 0; display: grid; gap: 4px 40px; }
+  @media (min-width: 760px) { dl { grid-template-columns: 1fr 1fr; } }
+  dl div { padding: 16px 0 18px; border-top: 1px solid var(--trait); }
+  dt { font-weight: 700; margin-bottom: 4px; }
+  dd { margin: 0; color: var(--doux); }
+  .chezvous { margin-top: 56px; padding: 40px 0 44px; border-top: 1px solid var(--trait); }
+
+  footer { margin-top: 48px; padding: 28px 0 44px; background: var(--surface); font-size: 0.95rem; }
+  footer ul { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  footer p { margin: 0; color: var(--doux); }
 </style>
 </head>
 <body>
-<main>
-<h1>reciπ</h1>
-<p class="date">Application iPhone de fiches techniques de pâtisserie avec assistant vocal</p>
-<p><a href="assistance.html">Assistance</a></p>
-<p><a href="confidentialite.html">Politique de confidentialité</a></p>
+
+<header class="entete">
+  <div class="page">
+    <div>
+      <img class="icone" src="roger.png" alt="Roger, la mascotte de reciπ : un π rose coiffé d'une toque" width="104" height="104">
+      <h1>reciπ</h1>
+      <p class="chapo">L'appli iPhone des pâtissiers&nbsp;: vos fiches techniques, les quantités pour le bon nombre de parts, et Roger, un assistant qui vous répond à voix haute pendant que vous avez les mains dans la pâte.</p>
+      <p class="statut">En test en ce moment. Bientôt sur l'App Store, pour iPhone.</p>
+    </div>
+
+    <figure class="echange" aria-label="Exemple d'échange avec Roger">
+      <ol>
+        <li class="vous"><span class="qui">Vous</span>«&nbsp;Roger, lis la fiche tarte légère.&nbsp;»</li>
+        <li class="roger"><span class="qui">Roger</span>«&nbsp;Tarte légère, pour 8 parts&nbsp;: pâte sucrée, 1&nbsp;; crème légère, 250 grammes&nbsp;; fraises, 300 grammes. Dis suivant pour la suite.&nbsp;»</li>
+        <li class="vous"><span class="qui">Vous</span>«&nbsp;Combien de beurre&nbsp;?&nbsp;»</li>
+        <li class="roger"><span class="qui">Roger</span>«&nbsp;Tarte légère, pour 8 parts&nbsp;: beurre, 200 grammes en tout. 150 grammes dans la préparation pâte sucrée, 50 grammes dans la préparation crème pâtissière.&nbsp;»</li>
+        <li class="vous"><span class="qui">Vous</span>«&nbsp;Mets 400 grammes de fraises.&nbsp;»</li>
+        <li class="roger"><span class="qui">Roger</span>«&nbsp;Dans la fiche technique Tarte légère, pour 8 parts&nbsp;: fraises, 400 grammes au lieu de 300 grammes. Tu confirmes&nbsp;?&nbsp;»</li>
+        <li class="vous"><span class="qui">Vous</span>«&nbsp;Oui.&nbsp;»</li>
+        <li class="roger"><span class="qui">Roger</span>«&nbsp;C'est enregistré.&nbsp;»</li>
+      </ol>
+      <figcaption class="legende">Roger relit chaque changement à voix haute et n'enregistre rien avant votre «&nbsp;oui&nbsp;». La dernière modification peut toujours s'annuler.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="page">
+  <section class="texte">
+    <h2>Vos fiches techniques, en entier</h2>
+    <p>Une fiche reciπ rassemble ce qu'il faut au labo&nbsp;: la composition (vos recettes, d'autres fiches, des ingrédients), le montage, les cuissons, la conservation, le matériel et vos remarques. Une fiche peut en contenir une autre&nbsp;: la crème de votre tarte reste une fiche à part entière.</p>
+    <p>Demandez une fiche pour 16 parts au lieu de 8&nbsp;: toutes les quantités, jusqu'au fond des préparations, sont recalculées. C'est l'appli qui fait le calcul, pas une intelligence artificielle qui devine.</p>
+    <p>Pour démarrer, une bibliothèque de 94 recettes de base et 51 fiches techniques classiques. Ce sont des points de départ, à relire et à adapter à votre façon de travailler.</p>
+  </section>
+
+  <section>
+    <div class="texte">
+      <h2>Roger, les mains libres</h2>
+      <p>Dites «&nbsp;Roger&nbsp;», ou le mot que vous aurez choisi, puis votre demande. Quelques phrases qu'il comprend&nbsp;:</p>
+    </div>
+    <ul class="phrases">
+      <li>«&nbsp;Roger, ouvre la fiche technique du paris-brest pour 16 parts.&nbsp;»</li>
+      <li>«&nbsp;Roger, combien de beurre pour 30 croissants&nbsp;?&nbsp;»</li>
+      <li>«&nbsp;Roger, minuteur 12 minutes.&nbsp;»</li>
+      <li>«&nbsp;Roger, ajoute une étape&nbsp;: laisser reposer une nuit au froid.&nbsp;»</li>
+      <li>«&nbsp;Roger, prévois 60 croissants pour demain.&nbsp;»</li>
+      <li>«&nbsp;Roger, le beurre est à 8 euros le kilo.&nbsp;»</li>
+    </ul>
+    <p class="texte">La voix est reconnue sur l'iPhone lui-même, sans passer par Internet. Ce qui modifie une fiche ou une recette est relu à voix haute et attend votre «&nbsp;oui&nbsp;».</p>
+  </section>
+
+  <section>
+    <h2>Et le reste du labo</h2>
+    <dl>
+      <div><dt>Coût matière</dt><dd>Entrez vos prix d'achat&nbsp;: reciπ calcule le coût matière de chaque recette et de chaque fiche. Des prix repères donnent un ordre de grandeur.</dd></div>
+      <div><dt>Planning</dt><dd>Ce qui est prévu demain ou samedi, et vos notes de production, à la voix ou au doigt.</dd></div>
+      <div><dt>Minuteurs</dt><dd>Lancés à la voix, ils vous préviennent par une notification de l'iPhone.</dd></div>
+      <div><dt>Impression et PDF</dt><dd>Chaque fiche s'imprime ou s'exporte en PDF au format A4, sans les prix.</dd></div>
+      <div><dt>Photos</dt><dd>La photo de votre pâtisserie sur vos recettes et vos fiches.</dd></div>
+      <div><dt>Allergènes</dt><dd>Repérés d'après les noms des ingrédients, à titre indicatif&nbsp;: vérifiez toujours les étiquettes.</dd></div>
+    </dl>
+  </section>
+
+  <section class="texte chezvous">
+    <h2>Vos recettes restent chez vous</h2>
+    <p>reciπ fonctionne sans compte, sans publicité et sans Internet. Vos recettes, vos fiches, vos prix et vos photos restent sur votre iPhone&nbsp;: personne d'autre n'y a accès, pas même l'éditeur de l'appli. <a href="confidentialite.html">Lire la politique de confidentialité</a></p>
+  </section>
 </main>
+
+<footer>
+  <div class="page">
+    <ul>
+      <li><a href="assistance.html">Assistance</a></li>
+      <li><a href="confidentialite.html">Confidentialité</a></li>
+      <li><a href="mentions-legales.html">Mentions légales</a></li>
+      <li><a href="mailto:contact@recipi.fr">contact@recipi.fr</a></li>
+    </ul>
+    <p>© 2026 Tanguy Bassier</p>
+  </div>
+</footer>
+
 </body>
 </html>
